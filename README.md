@@ -15,9 +15,21 @@ I built a Windows 11 Enterprise evaluation virtual machine on an Ubuntu laptop u
 | VM firmware | UEFI with Secure Boot-capable OVMF firmware; virtual TPM 2.0 |
 | Networking | libvirt `default` NAT network; virtual gateway `192.168.122.1` |
 
+**HD-007 expansion:** A separate Windows Server 2025 VM and replacement Windows 11 Enterprise Evaluation client were added. The domain controller uses `hd007-ad-lab` (`192.168.150.0/24`); the replacement client has a lab NIC and a separate NAT NIC. See the HD-007 case study for topology and verification.
+
 **Scope note:** Secure Boot-capable firmware was configured, but active enforcement and enrolled keys were not independently verified. NAT networking allows outbound internet access; it is not an offline isolated network.
 
 ## Completed case studies
+
+### HD-007 — Active Directory, Windows 11 domain join, and Group Policy (December 4, 2026)
+
+**Project:** Built a Windows Server 2025 Active Directory domain (`ad.hd007.test`) on a dedicated libvirt lab network, joined a new Windows 11 Enterprise Evaluation VM, and signed in using a standard domain account.
+
+**Testing:** Verified NTDS/DNS/Netlogon services, domain-controller SRV records, `dcdiag` DNS tests, LDAP connectivity, domain discovery, domain membership, and the interactive `HD007\\LabUser01` login. Linked a user GPO to a test OU; `gpupdate` succeeded, Control Panel access was blocked, and `gpresult` listed the applied policy.
+
+**Scope:** Self-directed home lab. A previous Windows 11 VM's boot failure (`0xc0000001`) remained unresolved, so its disk was preserved and a replacement workstation was built. No production deployment or advanced AD security audit was performed.
+
+**Outcome:** **Passed — core AD DS, domain login, and GPO restriction tests verified.** [Read HD-007](tickets/HD-007-active-directory-domain-join-and-group-policy.md).
 
 ### HD-006 — PowerShell Windows system-health diagnostic automation (November 22, 2026)
 
