@@ -115,8 +115,9 @@ gpresult /r /scope user
 - `gpupdate /force` reported that computer and user policy updates completed successfully.
 - Launching Control Panel using `control` displayed the Windows restrictions message: **“This operation has been cancelled due to restrictions in effect on this computer. Please contact your system administrator.”**
 - `gpresult /r /scope user` listed **`HD007 - Control Panel Restriction`** under **Applied Group Policy Objects**, with `HD007-DC01.ad.hd007.test` as the server applying Group Policy.
+- **Follow-up Windows Settings test (December 4):** In the same domain-user session, `Start-Process "ms-settings:"` failed with **“The app didn't start.”** A separate **Windows + I** keyboard-shortcut test produced **no visible response**, as reported by the operator. Taken together with the linked/applied GPO and the explicit Control Panel restriction message, these observations are consistent with Settings access being blocked by the intended user policy.
 
-This verifies a user policy applying to the test OU account. It does **not** establish that the policy is enforced for accounts outside the OU or that all Windows Settings entry points were separately tested.
+This verifies a user policy applying to the test OU account and observed inability to launch Settings through two entry points. **Neither Settings attempt showed an explicit policy-denial message; causation was not independently isolated.** Enforcement for users outside the OU and other Settings entry points was not tested.
 
 ## 7. Recovery exercise and evidence limits
 
